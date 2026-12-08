@@ -14,6 +14,7 @@ import java.sql.SQLException;
 import java.util.Arrays;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -39,6 +40,7 @@ public class LoginFrame extends JFrame {
 
     private JTextField txtUsername;
     private JPasswordField pwdPassword;
+    private JCheckBox chkTampil;
     private JButton btnLogin;
     private JButton btnKeluar;
     private JLabel lblInfo;
@@ -86,13 +88,28 @@ public class LoginFrame extends JFrame {
         tambahBaris(form, 0, "Username", txtUsername);
         tambahBaris(form, 1, "Password", pwdPassword);
 
+        // checkbox tampilkan password
+        chkTampil = new JCheckBox("Tampilkan password");
+        chkTampil.setBackground(latar);
+        chkTampil.setForeground(hijauTua);
+        chkTampil.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        chkTampil.setFocusPainted(false);
+        final char echoAsli = pwdPassword.getEchoChar();
+        chkTampil.addActionListener(e
+                -> pwdPassword.setEchoChar(chkTampil.isSelected() ? (char) 0 : echoAsli));
+        GridBagConstraints gbcCek = new GridBagConstraints();
+        gbcCek.gridx = 1;
+        gbcCek.gridy = 2;
+        gbcCek.anchor = GridBagConstraints.WEST;
+        form.add(chkTampil, gbcCek);
+
         lblInfo = new JLabel("Masukkan akun SIKURSUS", JLabel.CENTER);
         lblInfo.setFont(new Font("Segoe UI", Font.ITALIC, 12));
         lblInfo.setForeground(hijauSedang);
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0;
-        gbc.gridy = 2;
+        gbc.gridy = 3;
         gbc.gridwidth = 2;
         gbc.insets = new Insets(10, 0, 0, 0);
         form.add(lblInfo, gbc);
