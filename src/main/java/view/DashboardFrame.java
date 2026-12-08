@@ -39,6 +39,7 @@ public class DashboardFrame extends JFrame {
     private JMenu menuMaster;
     private JMenu menuTransaksi;
     private JMenu menuLaporan;
+    private JMenu menuAkun;
     private JMenu menuKeluar;
 
     private JMenuItem miPeserta;
@@ -50,6 +51,7 @@ public class DashboardFrame extends JFrame {
     private JMenuItem miLaporanPeserta;
     private JMenuItem miLaporanPendaftaran;
     private JMenuItem miLaporanPembayaran;
+    private JMenuItem miProfil;
     private JMenuItem miLogout;
     private JMenuItem miTutup;
 
@@ -161,6 +163,10 @@ public class DashboardFrame extends JFrame {
         menuLaporan.add(miLaporanPendaftaran);
         menuLaporan.add(miLaporanPembayaran);
 
+        menuAkun = new JMenu("Akun");
+        miProfil = new JMenuItem("Profil Saya");
+        menuAkun.add(miProfil);
+
         menuKeluar = new JMenu("Keluar");
         miLogout = new JMenuItem("Logout");
         miTutup = new JMenuItem("Tutup Aplikasi");
@@ -171,6 +177,7 @@ public class DashboardFrame extends JFrame {
         bar.add(menuMaster);
         bar.add(menuTransaksi);
         bar.add(menuLaporan);
+        bar.add(menuAkun);
         bar.add(menuKeluar);
         setJMenuBar(bar);
 
@@ -183,6 +190,7 @@ public class DashboardFrame extends JFrame {
         miLaporanPeserta.addActionListener(this::miLaporanPesertaActionPerformed);
         miLaporanPendaftaran.addActionListener(this::miPendaftaranActionPerformed);
         miLaporanPembayaran.addActionListener(this::miLaporanPembayaranActionPerformed);
+        miProfil.addActionListener(this::miProfilActionPerformed);
         miLogout.addActionListener(this::miLogoutActionPerformed);
         miTutup.addActionListener(this::miTutupActionPerformed);
     }
@@ -219,7 +227,7 @@ public class DashboardFrame extends JFrame {
             return;
         }
 
-        lblUser.setText(user.getUsername());
+        lblUser.setText(user.getNamaTampil());
         lblRole.setText(user.getRole());
 
         boolean admin = user.isAdmin();
@@ -257,9 +265,9 @@ public class DashboardFrame extends JFrame {
         WindowManager.open(PendaftaranFrame.class, PendaftaranFrame::new);
     }
 
+    // halaman Pembayaran: pilih satu baris lalu klik Cetak Kuitansi
     private void miPembayaranActionPerformed(java.awt.event.ActionEvent evt) {
-        JOptionPane.showMessageDialog(this,
-                "Modul Pembayaran sedang dikembangkan pada tahap project berikutnya.");
+        WindowManager.open(PembayaranFrame.class, PembayaranFrame::new);
     }
 
     private void miLaporanPesertaActionPerformed(java.awt.event.ActionEvent evt) {
@@ -268,6 +276,13 @@ public class DashboardFrame extends JFrame {
 
     private void miLaporanPembayaranActionPerformed(java.awt.event.ActionEvent evt) {
         WindowManager.open(LaporanPembayaranFrame.class, LaporanPembayaranFrame::new);
+    }
+
+    // ===================== AKUN =====================
+
+    private void miProfilActionPerformed(java.awt.event.ActionEvent evt) {
+        // setelah profil disimpan, header dashboard ikut diperbarui
+        WindowManager.open(ProfilFrame.class, () -> new ProfilFrame(this::applySession));
     }
 
     // ===================== LOGOUT & TUTUP =====================

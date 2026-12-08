@@ -72,6 +72,22 @@ public final class ReportService {
                 "Tidak ada transaksi pembayaran pada rentang tanggal tersebut.");
     }
 
+    // ===================== UAS II =====================
+
+    /**
+     * Kuitansi SATU pembayaran. ID berasal dari baris JTable yang dipilih,
+     * dikirim ke report lewat Map dengan key P_ID_PEMBAYARAN.
+     */
+    public static void cetakKuitansi(int idPembayaran) {
+        Map<String, Object> params = new HashMap<>();
+        params.put("P_ID_PEMBAYARAN", idPembayaran); // otomatis jadi Integer
+
+        tampilkan("laporan_kuitansi",
+                params,
+                "Kuitansi Pembayaran",
+                "Pembayaran dengan ID " + idPembayaran + " tidak ditemukan.");
+    }
+
     // ===================== INTI =====================
 
     private static void tampilkan(String namaReport,
